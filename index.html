@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+
+     <title>Document</title>
+</head>
+<body>
+    <p class="restaurant">XYZ Restaurant</p>
+    <p class="greeting">Welcome to XYZ Restaurant!</p>
+    <p class="calculate">Calculate your bill:</p>
+    <div class="container">
+     <div id="main-page"  class="card">
+        <label for="quantity">Bill Amount</label>
+        <input type="number" id="quantity" name="quantity" min="0" placeholder="$233">
+        <button type="button" id="bill-btn">Next</button>
+     </div>
+        <br>
+        <div id="bill-split" class="hidden">
+            <p class="bill-options">Would you like to split the bill?</p>
+         <input type="radio" id="yes" name="choice2" value="yes">
+         <label for="yes">Yes</label>
+         <input type="radio" id="no" name="choice2" value="no">
+         <label for="no">No</label>
+         <button type="button" id="confirm-btn">Submit</button>
+        </div>
+
+         <div id="ppl-box" class="hidden">
+            <p class="people">How many people?</p>
+            <label for="quantity1">No. of People</label>
+            <input type="number" id="quantity1" min="2"> 
+            <button type="button" id="ppl-btn">Confirm</button>
+         </div>
+
+        <div id="feedback" class="hidden">
+         <p class="ppl-feedback">Did you like the service?</p>
+        <!--name is kept choice because it unchecks the other option in case it is changed-->
+         <input type="radio" id="like-yes" name="choice" value="yes"> 
+        <!--<every id must be unique or the browser will take the same answer for both questions-->
+         <label for="like-yes">Yes</label>
+         <input type="radio" id="like-no" name="choice" value="no">
+         <label for="like-no">No</label>
+         <button type="button" id="confirm-btn2">Submit</button>
+        </div>
+
+        <br>
+
+        <div id="tips" class="hidden">
+         <p class="ppl-tips">Would you like to tip?</p>
+        <!--choice and choice1 are used because using only choice will break the buttons on both questions
+        if i check yes of the first question then no of the 2nd question the button of the first question
+        will be unchecked-->
+
+        <!--label for must be connected to the id not name or value-->
+         <input type="radio" id="hell-yeah" name="choice1" value="yes">
+         <label for="hell-yeah">Yes</label>
+         <input type="radio" id="hell-no" name="choice1" value="no">
+         <label for="hell-no">No</label>
+         <button type="button" id="confirm-btn3">Submit</button>
+        </div>
+        <br>
+        <div id="tips-page"  class="hidden">
+        <!--putting value without using % sign makes JS read it as a number and not text-->
+         <input type="button"  id="tip-btn1"  value="15">
+         <input type="button"  id="tip-btn2"  value="25">
+         <input type="button"  id="tip-btn3"  value="35">
+        </div>
+
+        <div id="gratitude" class="hidden">
+        <p>Thank You for dining here</p>
+        </div>
+    </div>  
+     <script src="script.js"></script>
+</body>
+</html>
